@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レシート経費マネージャー</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tesseract.js CDN -->
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🧾 レシート経費マネージャー</h1>
+            <p>レシートを撮影・アップロードして自動入力</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="file-input-wrapper">
+                    <input type="file" id="receiptInput" accept="image/*">
+                    <label for="receiptInput" class="btn primary-btn">
+                        <span>📷 レシートを撮影 / 選択</span>
+                    </label>
+                </div>
+                <div id="previewContainer" class="hidden">
+                    <img id="imagePreview" alt="レシートプレビュー">
+                    <p id="ocrStatus" class="status-text"></p>
+                </div>
+            </section>
+
+            <!-- Edit Form Section -->
+            <section class="form-section">
+                <h2>経費詳細</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="date">日付</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">金額 (円)</label>
+                        <input type="number" id="amount" placeholder="例: 1000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payee">支払先 (店名)</label>
+                        <input type="text" id="payee" placeholder="例: セブンイレブン">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">勘定科目</label>
+                        <select id="category" required>
+                            <option value="" disabled selected>選択してください</option>
+                            <option value="消耗品費">消耗品費</option>
+                            <option value="旅費交通費">旅費交通費</option>
+                            <option value="接待交際費">接待交際費</option>
+                            <option value="通信費">通信費</option>
+                            <option value="新聞図書費">新聞図書費</option>
+                            <option value="会議費">会議費</option>
+                            <option value="雑費">雑費</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn success-btn">リストに追加</button>
+                        <button type="button" id="clearBtn" class="btn secondary-btn">クリア</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- List Section -->
+            <section class="list-section">
+                <div class="list-header">
+                    <h2>登録済みリスト</h2>
+                    <div class="export-buttons">
+                        <button id="exportBtn" class="btn download-btn">CSV出力 (Excel用)</button>
+                        <button id="exportYayoiBtn" class="btn download-btn"
+                            style="background-color: #e67e22;">弥生会計用CSV出力</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="expenseTable">
+                        <thead>
+                            <tr>
+                                <th>日付</th>
+                                <th>勘定科目</th>
+                                <th>支払先</th>
+                                <th>金額</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
